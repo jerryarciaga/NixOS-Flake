@@ -1,6 +1,9 @@
-{ config, pkgs, hostName, ... }:
+{ config, pkgs, lib, hostName, ... }:
 
 {
+  imports = [
+    ./modules/tpm.nix
+  ];
 
   nix.settings = {
     experimental-features = [
@@ -41,6 +44,9 @@
     tmp.cleanOnBoot = true;
 
   };
+
+  # Enable TPM by default
+  tpm.enable = lib.mkDefault true;
 
   # Automatically check for firmware updates
   services.fwupd.enable = true;
