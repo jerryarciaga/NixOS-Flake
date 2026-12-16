@@ -105,7 +105,9 @@ There is not much to do after booting up with Secure Boot. After all, I did most
 
 ### Add TPM keys
 Add a new TPM key, bind it to Secure Boot and its certificates using `sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=5+7 /dev/nvme0n1p2`
+
 > [!IMPORTANT]
 Many tutorials will tell you to bind it to policy 1, or "Core system firmware data/host platform configuration" per the manpage. I chose not to because every time I execute a `nixos-rebuild switch` this changes, prompting me to renew my TPM keys.
+
 > [!WARNING]
 It's generally a good idea to have a backup way of unlocking your hard drive. Since this hard drive is previously encrypted with a password, you may want to change it to a stronger password or keep it the same if secure enough. In the event the TPM keys failed due to changes in BIOS settings, you can still unlock it using the recovery password, then renewing it by deleting it first using  `sudo cryptsetup luksKillSlot /dev/nvme0n1p2 <slot_number>` then enrolling a new one. You may want to remove a LUKS token by using `sudo cryptsetup token remove --token-id <token> /dev/nvme01np2`
