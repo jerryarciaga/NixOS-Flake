@@ -59,6 +59,7 @@ in
       ./modules/virt-manager.nix
       ./modules/tailscale.nix
       ./modules/obs-settings.nix
+      ./modules/fingerprint.nix
     ] ++ desktopModules;
   };
   
