@@ -13,7 +13,7 @@
       alacritty.enable = true;
       firefox.enable = false;
       hyprland.enable = false;
-      river.enable = false;
+      river-classic.enable = false;
       waybar.enable = true;
     };
   };
